@@ -20,6 +20,24 @@ public partial class EditorState
         MarkDirty();
     }
 
+    public R4Game DuplicateGame(R4Game existingGame)
+    {
+        EnsureDatabase();
+        var game = new R4Game(existingGame.GameId)
+        {
+            GameTitle = existingGame.GameTitle + " (Copy)",
+            GameEnabled = existingGame.GameEnabled,
+            GameChecksum = existingGame.GameChecksum,
+            MasterCodes = existingGame.MasterCodes,
+        };
+        existingGame.Items.ForEach(item => game.Items.Add(item));
+
+        Database!.Games.Add(game);
+        MarkDirty();
+
+        return game;
+    }
+
     public void AddFolder()
     {
         if (SelectedGame == null || SelectionKind != SelectionKind.Game)

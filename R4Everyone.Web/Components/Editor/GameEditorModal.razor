@@ -17,6 +17,7 @@
                             <div class="modal-actions action-grid">
                                 <button type="button" class="btn btn-success" @onclick="AddFolder">Add Folder</button>
                                 <button type="button" class="btn btn-success" @onclick="AddCheat">Add Cheat</button>
+                                <button type="button" class="btn btn-info" @onclick="DuplicateGame">Duplicate Game</button>
                                 <button type="button" class="btn btn-danger" @onclick="RemoveFolder"
                                         disabled="@(!CanRemoveFolder)">Remove Folder
                                 </button>
@@ -211,6 +212,18 @@
         Editor.Select(SelectionInfo.ForGame(Game));
         Editor.RemoveSelected();
         await OnClose.InvokeAsync();
+    }
+
+    private async Task DuplicateGame()
+    {
+        if (Game == null)
+        {
+            return;
+        }
+
+        var newGame = Editor.DuplicateGame(Game);
+        await OnClose.InvokeAsync();
+        Editor.Select(SelectionInfo.ForGame(newGame));
     }
 
     private async Task HandleBackdropClick()
